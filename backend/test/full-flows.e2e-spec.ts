@@ -10,7 +10,9 @@ import { PrismaService } from '../src/shared/infrastructure/prisma/prisma.servic
 
 const SOLLANA_ID = '11111111-1111-4111-8111-111111111111';
 const MANAGER_EMAIL = 'gestor@sollana.poblex.es';
-const MANAGER_PASSWORD = 'CambiaEstaContrasena123';
+// Same variable the seed uses to create this manager; never hardcoded.
+// setup-e2e-env.ts fails fast when it is missing.
+const MANAGER_PASSWORD = process.env.SEED_DEMO_MANAGER_PASSWORD ?? '';
 
 function jsonBody<T>(response: Response): T {
   return response.body as T;
@@ -485,9 +487,7 @@ describe('Complete backend flows (e2e)', () => {
       .expect((response) => {
         const body = jsonBody<{ items: Array<{ id: string }> }>(response);
         expect(body.items).toEqual(
-          expect.arrayContaining([
-            expect.objectContaining({ id: facilityId }),
-          ]),
+          expect.arrayContaining([expect.objectContaining({ id: facilityId })]),
         );
       });
 
@@ -567,9 +567,7 @@ describe('Complete backend flows (e2e)', () => {
       .set('X-Device-Id', deviceId)
       .send({ facilityId, slotStart })
       .expect(201);
-    const secondReservationId = jsonBody<{ id: string }>(
-      secondReservation,
-    ).id;
+    const secondReservationId = jsonBody<{ id: string }>(secondReservation).id;
 
     await request(server)
       .post(`/v1/admin/reservations/${secondReservationId}/cancel`)

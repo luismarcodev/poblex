@@ -19,5 +19,7 @@
         <domain includeSubdomains="true">10.0.2.2</domain>
         <domain includeSubdomains="true">localhost</domain>
         <domain includeSubdomains="true">127.0.0.1</domain>
+        <!-- VPS de staging/demo, sin TLS todavía (ver docs/despliegue-vps.md). -->
+        <domain includeSubdomains="true">152.228.140.92</domain>
     </domain-config>
 </network-security-config>

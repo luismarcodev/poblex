@@ -80,10 +80,21 @@ ssh -i ~/.ssh/bm_vps ubuntu@152.228.140.92 "docker exec poblex_api npm run db:se
 ```
 
 Es un `upsert` (`backend/prisma/seed.ts`) — se puede ejecutar varias veces sin
-duplicar nada. Crea el municipio Sollana y un gestor de demo; las credenciales
-están en el propio `seed.ts`, no se repiten aquí para no tener dos fuentes de
-verdad. **Cambiar esa contraseña antes de que esto sea de cara a vecinos
-reales** — lo dice el propio seed en su cabecera.
+duplicar nada. Crea el municipio Sollana y un gestor de demo
+(`gestor@sollana.poblex.es`).
+
+**La contraseña del gestor de demo NO está en el repo** (que es público): el
+seed la lee de `SEED_DEMO_MANAGER_PASSWORD` y falla si no existe o tiene menos
+de 12 caracteres. En el VPS vive en `/opt/poblex/.env.production`
+(`deploy/gen-env.sh` la genera aleatoria; si tu `.env.production` es anterior,
+añádela a mano y recrea el contenedor `poblex_api` para que la cargue). En
+local, en `backend/.env`.
+
+Cada ejecución del seed **rota** la contraseña al valor actual de la variable.
+Para revocar una contraseña filtrada: cambia la variable, recrea el contenedor
+y vuelve a lanzar el seed. Hasta el 11/12/2026 la contraseña estaba hardcodeada
+en `seed.ts` y sigue en el historial de git: cualquier entorno sembrado antes de
+esa fecha debe resembrarse con una contraseña nueva.
 
 ## 4. Probar notificaciones push
 

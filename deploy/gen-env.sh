@@ -19,6 +19,7 @@ POSTGRES_PASSWORD=$(openssl rand -hex 24)
 JWT_ACCESS_SECRET=$(openssl rand -hex 32)
 JWT_REFRESH_SECRET=$(openssl rand -hex 32)
 SOCIAL_TOKEN_ENCRYPTION_KEY=$(openssl rand -base64 32)
+SEED_DEMO_MANAGER_PASSWORD=$(openssl rand -base64 18)
 
 # .env -> variables que docker-compose.prod.yml interpola con ${...}
 cat > .env <<EOF
@@ -38,6 +39,10 @@ JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=30d
 JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+
+# Password of the demo manager created by prisma/seed.ts. Re-running the seed
+# rotates it to whatever this holds. Read it with: grep SEED_ .env.production
+SEED_DEMO_MANAGER_PASSWORD=${SEED_DEMO_MANAGER_PASSWORD}
 
 PASSWORD_RESET_TOKEN_TTL_MIN=60
 THROTTLE_LOGIN_LIMIT=5
